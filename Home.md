@@ -1,0 +1,1 @@
+This wiki is meant to store documentation, share configurations, and in general exchange information about the work being done on the IIIF project by Vlaamse Kunstcollectie and Kitania. 
