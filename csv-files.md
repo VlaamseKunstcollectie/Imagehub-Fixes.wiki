@@ -77,3 +77,36 @@ an example row of this csv:
 ## 200titles.csv
 
 This contains a row for every row in 200LIDOfiles.csv. Where LIDO WorkPIDs were duplicated in 200LIDOFiles, the same has been done here. For every row, there is a title both in Dutch and in English. 
+origin LIDO files can either have titles in different languages formatted as such:
+
+`
+<lido:objectIdentificationWrap>
+      <lido:titleWrap>
+        <lido:titleSet>
+          <lido:appellationValue lido:pref="preferred">Laatste Oordeel</lido:appellationValue>
+          <lido:appellationValue lido:pref="alternate">Le Jugement Dernier</lido:appellationValue>
+          <lido:appellationValue lido:pref="alternate">Last Judgement</lido:appellationValue>
+          <lido:appellationValue lido:pref="alternate">Das Jüngste Gericht</lido:appellationValue>
+        </lido:titleSet>
+`
+
+In this case, for the "nl" descriptivemetadata wrapper only the Dutch version needs to be kept, xml:lang set to "nl" and lido:pref="preferred" kept. In the "en" descriptivemetadata wrapper the same needs to happen, but then with the English title, xml:lang="en" and "lido:pref="preferred".
+In the other case the origin LIDO XML only has a title in a single language, mostly Dutch. 
+
+`
+<lido:titleWrap>
+        <lido:titleSet>
+          <lido:appellationValue lido:pref="preferred" xml:lang="nl">Annunciatie</lido:appellationValue>
+          <lido:sourceAppellation xml:lang="nl">342</lido:sourceAppellation>
+        </lido:titleSet>
+      </lido:titleWrap>
+`
+
+in this case, keep the title and its attributes as is for the "nl" descriptivemetadata wrapper, and the same but with xml:lang="en" and no lido:sourceappellation needs to be put in the "en" descriptivemetadata wrapper, with the english title replacing the dutch one. 
+It is possible that no translation of a title is present. In this case, copy and keep the dutch title with xml:lang="nl" in the "en" descriptivemetadatawrapper. 
+
+example row:
+
+|WorkPID|nl|en|
+|---|---|---|
+|http://mskgent.be/collection/work/id/1998-B-112|De wraak van Hop-Frog|Hop-Frog's Revenge|
